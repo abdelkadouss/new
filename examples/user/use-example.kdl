@@ -1,0 +1,41 @@
+config {
+  format {
+    placeholder "{{:?:}}" { // ? is the variable
+      file1 "<?>"
+      file2 "[?]"
+    }
+  }
+}
+
+input "$project-type" prompt="project type: " options="web|cli" // use '\|' to insert '|'
+input "$use-ci" prompt="use ci: " default=#true boolean=#true
+input "$no-docs" prompt="no docs: " boolean=#true
+
+log::info "project type is $project-type"
+log::info "use ci is $use-ci"
+
+copy "." "." { // first is relative to source, second is relative to current dir
+  format "file1" "file2" "file3"
+  if $project-type="web" include="file1"
+  if $use-ci=#true include=".github"
+  if $no-docs=#true exclude="docs"
+  ignore "some-file.txt" "another-file.rs"
+
+}
+
+load-env "ENVVAR"
+load-env file=".env"
+load-env direct-set="VAR1=value1|VAR2=$project-type" // use '\$' to escape
+
+run file="after-hook.sh"
+
+run #"""
+      echo "foo"
+      git init
+      echo "foo" > some-file.txt
+      """# // " u may need this quote to fix the syntax highlighting issue
+
+drop-env // to drop all env vars
+drop-env "ENVVAR" // to drop a single env var. NOTE: this line now should panic becuase we arady drop the env
+
+rm "tmp" "file.log"

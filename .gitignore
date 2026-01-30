@@ -1,0 +1,16 @@
+# Rust
+/target
+
+# Os
+.DS_Store
+
+# D2
+/docs/.d2
+
+# Debug
+local.db
+local.db-journal
+*.tmp
+
+# Test
+.tmp
