@@ -13,6 +13,7 @@ dev:
       -v (pwd)/src:/app/src          # Mount your source code
       -v (pwd)/Cargo.toml:/app/Cargo.toml
       -v (pwd)/Cargo.lock:/app/Cargo.lock
+      -v (pwd)/examples/dev:/examples
       rust-cli:dev                          # Use the dev image
     )
 
