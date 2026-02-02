@@ -1,4 +1,4 @@
-use crate::commands::FunctionalCommand;
+use crate::commands::{FunctionalCommand, Var};
 
 #[derive(Debug)]
 enum RunArgType {
@@ -26,7 +26,12 @@ pub struct Run {
 }
 
 impl FunctionalCommand for Run {
-    fn run(&self, source: &std::path::PathBuf, target: &std::path::PathBuf) -> miette::Result<()> {
+    fn run(
+        &self,
+        source: &std::path::PathBuf,
+        target: &std::path::PathBuf,
+        vars: &mut Vec<Var>,
+    ) -> miette::Result<()> {
         todo!()
     }
 }

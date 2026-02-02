@@ -1,5 +1,7 @@
-#![allow(dead_code)]
-use crate::commands::FunctionalCommand;
+use std::time::{SystemTime, UNIX_EPOCH};
+
+use crate::commands::{FunctionalCommand, Var, VarType};
+use owo_colors::{AnsiColors, OwoColorize};
 
 #[derive(knus::Decode, Debug)]
 enum LogLevel {
@@ -27,11 +29,43 @@ pub struct Log {
     #[knus(argument)]
     msg: String,
     #[knus(type_name)]
-    type_name: LogLevel,
+    level: LogLevel,
 }
 
 impl FunctionalCommand for Log {
-    fn run(&self, source: &std::path::PathBuf, target: &std::path::PathBuf) -> miette::Result<()> {
-        todo!()
+    fn run(
+        &self,
+        _: &std::path::PathBuf,
+        _: &std::path::PathBuf,
+        vars: &mut Vec<Var>,
+    ) -> miette::Result<()> {
+        let (signs, prefix, color) = match self.level {
+            LogLevel::Error => ('🚨', "ERROR", AnsiColors::Red),
+            LogLevel::Wron => ('🚧', "WRON", AnsiColors::Yellow),
+            LogLevel::Info => ('📎', "INFO", AnsiColors::Blue),
+            LogLevel::Hint => ('💡', "HINT", AnsiColors::Cyan),
+        };
+
+        let timestamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos(); // FIXME: make this more readable
+
+        let mut msg = self.msg.clone();
+        vars.iter().for_each(|var| {
+            let value = match &var.value {
+                VarType::Str(str) => str.to_string(),
+                VarType::Bool(bool) => bool.to_string(),
+            };
+
+            msg = msg.replace(var.name.as_str(), value.as_str())
+        });
+
+        println!(
+            "{}",
+            format!("{}|{}{}|: {}", timestamp, signs, prefix.to_uppercase(), msg).color(color)
+        );
+
+        Ok(())
     }
 }

@@ -3,7 +3,7 @@ use std::path::PathBuf;
 
 use miette::IntoDiagnostic;
 
-use crate::commands::FunctionalCommand;
+use crate::commands::{FunctionalCommand, Var};
 
 #[derive(knus::Decode, Debug)]
 pub struct Rm {
@@ -12,7 +12,7 @@ pub struct Rm {
 }
 
 impl FunctionalCommand for Rm {
-    fn run(&self, source: &PathBuf, target: &PathBuf) -> miette::Result<()> {
+    fn run(&self, source: &PathBuf, target: &PathBuf, vars: &mut Vec<Var>) -> miette::Result<()> {
         todo!()
     }
 }

@@ -1,4 +1,4 @@
-use crate::commands::FunctionalCommand;
+use crate::commands::{FunctionalCommand, Var};
 
 #[derive(Debug)]
 pub enum InputType {
@@ -32,7 +32,12 @@ pub struct Input {
 }
 
 impl FunctionalCommand for Input {
-    fn run(&self, source: &std::path::PathBuf, target: &std::path::PathBuf) -> miette::Result<()> {
+    fn run(
+        &self,
+        source: &std::path::PathBuf,
+        target: &std::path::PathBuf,
+        vars: &mut Vec<Var>,
+    ) -> miette::Result<()> {
         todo!()
     }
 }

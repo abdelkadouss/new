@@ -3,7 +3,7 @@ use std::{fs, path::PathBuf};
 
 use miette::IntoDiagnostic;
 
-use crate::commands::FunctionalCommand;
+use crate::commands::{FunctionalCommand, Var};
 
 #[derive(knus::Decode, Debug)]
 pub struct If {
@@ -44,13 +44,13 @@ pub struct Copy {
 }
 
 impl FunctionalCommand for Copy {
-    fn run(&self, source: &PathBuf, target: &PathBuf) -> miette::Result<()> {
+    fn run(&self, source: &PathBuf, target: &PathBuf, vars: &mut Vec<Var>) -> miette::Result<()> {
         for format in &self.formats {
-            format.run(source, target)?
+            format.run(source, target, vars)?
         }
 
         for condition in &self.conditions {
-            condition.run(source, target)?
+            condition.run(source, target, vars)?
         }
 
         fs::copy(source.join(&self.from), target.join(&self.to))
@@ -60,13 +60,13 @@ impl FunctionalCommand for Copy {
 }
 
 impl FunctionalCommand for Format {
-    fn run(&self, source: &PathBuf, target: &PathBuf) -> miette::Result<()> {
+    fn run(&self, source: &PathBuf, target: &PathBuf, vars: &mut Vec<Var>) -> miette::Result<()> {
         todo!()
     }
 }
 
 impl FunctionalCommand for If {
-    fn run(&self, source: &PathBuf, target: &PathBuf) -> miette::Result<()> {
+    fn run(&self, source: &PathBuf, target: &PathBuf, vars: &mut Vec<Var>) -> miette::Result<()> {
         todo!()
     }
 }

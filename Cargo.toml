@@ -8,3 +8,4 @@ rust-version = "1.92"
 knus = "3.3.1"
 miette = { version="7.2.0", features=["fancy"] }
 thiserror = "2.0.18"
+owo-colors = "4.2.3"

@@ -15,6 +15,18 @@ use miette::Result;
 use rm::Rm;
 use run::Run;
 
+#[derive(Debug)]
+pub enum VarType {
+    Str(String),
+    Bool(bool),
+}
+
+#[derive(Debug)]
+pub struct Var {
+    pub name: String,
+    pub value: VarType,
+}
+
 #[derive(knus::Decode, Debug)]
 pub enum Command {
     Copy(Copy),
@@ -26,18 +38,18 @@ pub enum Command {
 }
 
 pub trait FunctionalCommand {
-    fn run(&self, source: &PathBuf, target: &PathBuf) -> Result<()>;
+    fn run(&self, source: &PathBuf, target: &PathBuf, vars: &mut Vec<Var>) -> Result<()>;
 }
 
 impl FunctionalCommand for Command {
-    fn run(&self, source: &PathBuf, target: &PathBuf) -> Result<()> {
+    fn run(&self, source: &PathBuf, target: &PathBuf, vars: &mut Vec<Var>) -> Result<()> {
         match self {
-            Command::Env(it) => it.run(source, target),
-            Command::Copy(it) => it.run(source, target),
-            Command::Log(it) => it.run(source, target),
-            Command::Run(it) => it.run(source, target),
-            Command::Input(it) => it.run(source, target),
-            Command::Rm(it) => it.run(source, target),
+            Command::Env(it) => it.run(source, target, vars),
+            Command::Copy(it) => it.run(source, target, vars),
+            Command::Log(it) => it.run(source, target, vars),
+            Command::Run(it) => it.run(source, target, vars),
+            Command::Input(it) => it.run(source, target, vars),
+            Command::Rm(it) => it.run(source, target, vars),
         }
     }
 }

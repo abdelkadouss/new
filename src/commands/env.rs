@@ -1,4 +1,4 @@
-use crate::commands::FunctionalCommand;
+use crate::commands::{FunctionalCommand, Var};
 
 #[derive(Debug)]
 pub enum EnvActionType {
@@ -30,7 +30,12 @@ pub struct Env {
 }
 
 impl FunctionalCommand for Env {
-    fn run(&self, source: &std::path::PathBuf, target: &std::path::PathBuf) -> miette::Result<()> {
+    fn run(
+        &self,
+        source: &std::path::PathBuf,
+        target: &std::path::PathBuf,
+        vars: &mut Vec<Var>,
+    ) -> miette::Result<()> {
         todo!()
     }
 }
