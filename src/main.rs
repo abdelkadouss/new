@@ -66,6 +66,13 @@ pub enum NewError {
         url("https://github.com/abdelkadouss/new?tab=readme-ov-file#usege")
     )]
     TamplatesConfigFileNotExists,
+
+    #[error("the target `{target}` dir is alrady exists")]
+    #[diagnostic(
+        code(user::no_config),
+        help("specify the target name as the secand arge")
+    )]
+    TargetFileAlradyExists { target: PathBuf },
 }
 
 fn main() -> Result<(), miette::Report> {
@@ -170,6 +177,17 @@ fn main() -> Result<(), miette::Report> {
 
     let cwd = env::current_dir().into_diagnostic()?;
     let target = cwd.join(args.next().unwrap_or(format!("my-{source_name}")));
+
+    #[cfg(debug_assertions)]
+    let _ = fs::remove_dir_all(&target);
+
+    if target.exists() {
+        Err(NewError::TargetFileAlradyExists {
+            target: target.clone(),
+        })?
+    }
+
+    fs::create_dir_all(&target).into_diagnostic()?;
 
     let commands = knus::parse::<Vec<Command>>(
         &config_file.to_string_lossy(),

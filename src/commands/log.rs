@@ -1,6 +1,9 @@
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use crate::commands::{FunctionalCommand, Var, VarType};
+use crate::{
+    commands::{FunctionalCommand, Var, VarType},
+    utils,
+};
 use owo_colors::{AnsiColors, OwoColorize};
 
 #[derive(knus::Decode, Debug)]
@@ -52,14 +55,7 @@ impl FunctionalCommand for Log {
             .as_nanos(); // FIXME: make this more readable
 
         let mut msg = self.msg.clone();
-        vars.iter().for_each(|var| {
-            let value = match &var.value {
-                VarType::Str(str) => str.to_string(),
-                VarType::Bool(bool) => bool.to_string(),
-            };
-
-            msg = msg.replace(var.name.as_str(), value.as_str())
-        });
+        utils::var::format_string_using_vars(&mut msg, vars);
 
         println!(
             "{}",
