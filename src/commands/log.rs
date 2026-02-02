@@ -1,7 +1,7 @@
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::{
-    commands::{FunctionalCommand, Var, VarType},
+    commands::{FunctionalCommand, Var},
     utils,
 };
 use owo_colors::{AnsiColors, OwoColorize};

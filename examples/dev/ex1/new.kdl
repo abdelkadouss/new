@@ -24,11 +24,11 @@
 
 // }
 
-// (load)env "ENVVAR"
+// (inject)env "THIS=that"
 // (load_from_file)env ".env"
 // (inject)env "VAR1=value1" "VAR2=$project-type" // use '\$' to escape
 
-(bash)run "after-hook.sh"
+// (bash)run "after-hook.sh"
 
 // run "
 //       echo 'foo'
@@ -36,7 +36,7 @@
 //       echo 'foo' > some-file.txt
 //       " // " u may need this quote to fix the syntax highlighting issue
 
-// (drop)env // to drop all env vars
-// (drop)env "ENVVAR" // to drop a single env var. NOTE: this line now should panic becuase we arady drop the env
+(drop)env // to drop all env vars
+(drop)env "ENVVAR" // to drop a single env var. NOTE: this line now should panic becuase we arady drop the env
 
 // rm "tmp" "file.log"

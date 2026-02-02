@@ -196,7 +196,6 @@ fn main() -> Result<(), miette::Report> {
     );
 
     for command in commands?.iter() {
-        println!("command: {:#?}", command);
         command.run(&source_path, &target, &mut vec![])?
     }
 
