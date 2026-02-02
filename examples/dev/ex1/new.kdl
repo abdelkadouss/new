@@ -28,7 +28,7 @@
 // (load_from_file)env ".env"
 // (inject)env "VAR1=value1" "VAR2=$project-type" // use '\$' to escape
 
-// (file)run "after-hook.sh"
+(bash)run "after-hook.sh"
 
 // run "
 //       echo 'foo'
